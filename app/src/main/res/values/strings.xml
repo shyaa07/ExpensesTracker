@@ -25,4 +25,13 @@
     <string name="error_amount">Enter an amount greater than 0</string>
     <string name="saved">Transaction saved</string>
     <string name="updated">Transaction updated</string>
+
+    <string name="home_title">Expense Tracker</string>
+    <string name="balance_label">Balance</string>
+    <string name="income_label">Income</string>
+    <string name="expense_label">Expenses</string>
+    <string name="btn_transactions">Transactions</string>
+    <string name="btn_categories">Categories and Budget</string>
+    <string name="btn_converter">Currency Converter</string>
+    <string name="coming_soon">Coming soon</string>
 </resources>
