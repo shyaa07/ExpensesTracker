@@ -1,27 +1,109 @@
 package com.example.expensetracker;
 
 import android.os.Bundle;
-
+import android.view.View;
+import android.widget.Toast;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
-
+import androidx.recyclerview.widget.LinearLayoutManager;
+import com.example.expensetracker.adapter.TransactionAdapter;
+import com.example.expensetracker.databinding.ActivityMainBinding;
 import com.example.expensetracker.model.Transaction;
+import com.google.android.material.snackbar.Snackbar;
+import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
+
+    private ActivityMainBinding binding;
+    private AppDatabase db;
+    private TransactionAdapter adapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         WindowCompat.enableEdgeToEdge(getWindow());
-        setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+        binding = ActivityMainBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
+        ViewCompat.setOnApplyWindowInsetsListener(binding.main, (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
-            });
+        });
 
+        db = AppDatabase.getInstance(this);
+
+        adapter = new TransactionAdapter(new TransactionAdapter.OnItemActionListener() {
+            @Override
+            public void onEdit(Transaction t) {
+                Toast.makeText(MainActivity.this, R.string.edit_soon, Toast.LENGTH_SHORT).show();
+            }
+
+            @Override
+            public void onDelete(Transaction t) {
+                confirmDelete(t);
+            }
+        });
+        binding.rvTransactions.setLayoutManager(new LinearLayoutManager(this));
+        binding.rvTransactions.setAdapter(adapter);
+
+        binding.fabAdd.setOnClickListener(v ->
+                Toast.makeText(this, R.string.add_soon, Toast.LENGTH_SHORT).show());
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadTransactions();
+    }
+
+    private void loadTransactions() {
+        AppDatabase.databaseExecutor.execute(() -> {
+            // Dummy data on first run so the list is not empty
+            if (db.transactionDao().getAll().isEmpty()) {
+                insertDummy("Food", "Lunch at the canteen", 650, "expense", "2026-11-05");
+                insertDummy("Transport", "Bus fare", 120, "expense", "2026-11-05");
+                insertDummy("Salary", "Part-time job", 25000, "income", "2026-11-01");
+                insertDummy("Shopping", "Notebook and pens", 1450, "expense", "2026-11-03");
+                insertDummy("Bills", "Mobile reload", 500, "expense", "2026-11-02");
+            }
+            List<Transaction> list = db.transactionDao().getAll();
+            runOnUiThread(() -> {
+                adapter.setData(list);
+                binding.tvEmpty.setVisibility(list.isEmpty() ? View.VISIBLE : View.GONE);
+            });
+        });
+    }
+
+    private void insertDummy(String category, String note, double amount, String type, String date) {
+        Transaction t = new Transaction();
+        t.category = category;
+        t.note = note;
+        t.amount = amount;
+        t.type = type;
+        t.date = date;
+        db.transactionDao().insert(t);
+    }
+
+    private void confirmDelete(Transaction t) {
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.delete_title)
+                .setMessage(R.string.delete_message)
+                .setPositiveButton(R.string.delete, (dialog, which) ->
+                        AppDatabase.databaseExecutor.execute(() -> {
+                            db.transactionDao().delete(t);
+                            List<Transaction> list = db.transactionDao().getAll();
+                            runOnUiThread(() -> {
+                                adapter.setData(list);
+                                binding.tvEmpty.setVisibility(list.isEmpty() ? View.VISIBLE : View.GONE);
+                                Snackbar.make(binding.getRoot(), R.string.deleted,
+                                        Snackbar.LENGTH_SHORT).show();
+                            });
+                        }))
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
     }
 }
