@@ -15,7 +15,7 @@ import com.example.expensetracker.databinding.ActivityMainBinding;
 import com.example.expensetracker.model.Transaction;
 import com.google.android.material.snackbar.Snackbar;
 import java.util.List;
-
+import android.content.Intent;
 public class MainActivity extends AppCompatActivity {
 
     private ActivityMainBinding binding;
@@ -39,9 +39,10 @@ public class MainActivity extends AppCompatActivity {
         adapter = new TransactionAdapter(new TransactionAdapter.OnItemActionListener() {
             @Override
             public void onEdit(Transaction t) {
-                Toast.makeText(MainActivity.this, R.string.edit_soon, Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(MainActivity.this, AddEditTransactionActivity.class);
+                intent.putExtra(Constants.TRANSACTION_ID, t.id);
+                startActivity(intent);
             }
-
             @Override
             public void onDelete(Transaction t) {
                 confirmDelete(t);
@@ -50,8 +51,8 @@ public class MainActivity extends AppCompatActivity {
         binding.rvTransactions.setLayoutManager(new LinearLayoutManager(this));
         binding.rvTransactions.setAdapter(adapter);
 
-        binding.fabAdd.setOnClickListener(v ->
-                Toast.makeText(this, R.string.add_soon, Toast.LENGTH_SHORT).show());
+       binding.fabAdd.setOnClickListener(v ->
+            startActivity(new Intent(this, AddEditTransactionActivity.class)));
     }
 
     @Override

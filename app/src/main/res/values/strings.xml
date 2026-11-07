@@ -4,10 +4,25 @@
     <string name="no_transactions">No transactions yet. Tap + to add one.</string>
     <string name="add_transaction">Add transaction</string>
     <string name="edit">Edit</string>
+
     <string name="delete">Delete</string>
     <string name="delete_title">Delete transaction?</string>
     <string name="delete_message">This cannot be undone.</string>
     <string name="deleted">Transaction deleted</string>
+
     <string name="edit_soon">Edit screen coming next</string>
     <string name="add_soon">Add screen coming next</string>
+
+    <string name="add_title">Add transaction</string>
+    <string name="edit_title">Edit transaction</string>
+    <string name="hint_amount">Amount (Rs.)</string>
+    <string name="hint_date">Date</string>
+    <string name="hint_note">Note (optional)</string>
+    <string name="type_expense">Expense</string>
+    <string name="type_income">Income</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="error_amount">Enter an amount greater than 0</string>
+    <string name="saved">Transaction saved</string>
+    <string name="updated">Transaction updated</string>
 </resources>
