@@ -31,4 +31,9 @@ public interface TransactionDao {
 
     @Query("SELECT IFNULL(SUM(amount), 0) FROM transactions WHERE type = :type")
     double getTotalByType(String type);
+    @Query("SELECT COALESCE(SUM(amount), 0) FROM transactions WHERE type = :type AND date >= :startDate")
+    double getTotalByTypeSince(String type, String startDate);
+
+    @Query("SELECT * FROM transactions ORDER BY date DESC, id DESC LIMIT 5")
+    List<Transaction> getRecent();
 }

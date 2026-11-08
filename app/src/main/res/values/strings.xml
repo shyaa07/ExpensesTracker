@@ -34,4 +34,20 @@
     <string name="btn_categories">Categories and Budget</string>
     <string name="btn_converter">Currency Converter</string>
     <string name="coming_soon">Coming soon</string>
+    <string name="greeting">Welcome back</string>
+    <string name="filter_today">Today</string>
+    <string name="filter_week">This Week</string>
+    <string name="filter_month">This Month</string>
+    <string name="balance">Balance</string>
+    <string name="income">Income</string>
+    <string name="expense">Expense</string>
+    <string name="recent_transactions">Recent transactions</string>
+    <string name="see_all">See all</string>
+    <string name="empty_transactions">No transactions yet. Tap Add to create one.</string>
+    <string name="add">Add</string>
+    <string name="nav_categories">Categories and Budget</string>
+    <string name="nav_converter">Currency Converter</string>
+    <string name="amount_format">Rs. %1$.2f</string>
+    <string name="title_transactions">Transactions</string>
+    <string name="hint_list_actions">Tap a card to edit, long press to delete</string>
 </resources>
