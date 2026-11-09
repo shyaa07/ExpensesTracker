@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="160dp"
+    android:viewportWidth="200"
+    android:viewportHeight="160">
+
+    <!-- Soft background circle, centred -->
+    <path
+        android:fillColor="@color/chip_background"
+        android:pathData="M100,80 m-72,0 a72,72 0 1,0 144,0 a72,72 0 1,0 -144,0 Z" />
+
+    <!-- Back coin (behind the wallet, so it looks like it is inside) -->
+    <path
+        android:fillColor="@color/secondary"
+        android:pathData="M86,52 m-17,0 a17,17 0 1,0 34,0 a17,17 0 1,0 -34,0 Z" />
+    <path
+        android:pathData="M86,52 m-10,0 a10,10 0 1,0 20,0 a10,10 0 1,0 -20,0 Z"
+        android:strokeWidth="2"
+        android:strokeColor="@color/card_surface"
+        android:strokeAlpha="0.7" />
+
+    <!-- Front coin -->
+    <path
+        android:fillColor="@color/secondary"
+        android:pathData="M116,46 m-17,0 a17,17 0 1,0 34,0 a17,17 0 1,0 -34,0 Z" />
+    <path
+        android:pathData="M116,46 m-10,0 a10,10 0 1,0 20,0 a10,10 0 1,0 -20,0 Z"
+        android:strokeWidth="2"
+        android:strokeColor="@color/card_surface"
+        android:strokeAlpha="0.7" />
+
+    <!-- Wallet body -->
+    <path
+        android:fillColor="@color/primary"
+        android:pathData="M50,66 H150 A10,10 0 0 1 160,76 V118 A10,10 0 0 1 150,128 H50 A10,10 0 0 1 40,118 V76 A10,10 0 0 1 50,66 Z" />
+
+    <!-- Darker flap along the top -->
+    <path
+        android:fillColor="@color/primary_dark"
+        android:pathData="M40,76 A10,10 0 0 1 50,66 H150 A10,10 0 0 1 160,76 V86 H40 Z" />
+
+    <!-- Clasp tab, fully inside the wallet edge -->
+    <path
+        android:fillColor="@color/secondary"
+        android:pathData="M128,126 V98 H152 A6,6 0 0 1 158,104 V120 A6,6 0 0 1 152,126 Z" />
+    <path
+        android:fillColor="@color/card_surface"
+        android:pathData="M143,111 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 Z" />
+</vector>

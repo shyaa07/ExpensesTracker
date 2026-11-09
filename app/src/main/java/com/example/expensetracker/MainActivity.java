@@ -21,6 +21,7 @@ public class MainActivity extends AppCompatActivity {
     private ActivityMainBinding binding;
     private AppDatabase db;
     private TransactionAdapter adapter;
+    private String filterType = null;   // null = show every transaction
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,6 +36,13 @@ public class MainActivity extends AppCompatActivity {
         });
 
         db = AppDatabase.getInstance(this);
+        filterType = getIntent().getStringExtra(Constants.EXTRA_FILTER);
+        if ("income".equals(filterType)) {
+            binding.tvListTitle.setText(R.string.title_income_transactions);
+        } else if ("expense".equals(filterType)) {
+            binding.tvListTitle.setText(R.string.title_expense_transactions);
+        }
+        binding.btnBack.setOnClickListener(v -> finish());
 
         adapter = new TransactionAdapter(new TransactionAdapter.OnItemActionListener() {
             @Override
@@ -71,12 +79,19 @@ public class MainActivity extends AppCompatActivity {
                 insertDummy("Shopping", "Notebook and pens", 1450, "expense", "2026-11-03");
                 insertDummy("Bills", "Mobile reload", 500, "expense", "2026-11-02");
             }
-            List<Transaction> list = db.transactionDao().getAll();
+            List<Transaction> list = queryList();
             runOnUiThread(() -> {
                 adapter.setData(list);
                 binding.tvEmpty.setVisibility(list.isEmpty() ? View.VISIBLE : View.GONE);
             });
         });
+    }
+    // Returns all transactions, or only one type when a filter was passed in
+    private List<Transaction> queryList() {
+        if (filterType == null) {
+            return db.transactionDao().getAll();
+        }
+        return db.transactionDao().getByType(filterType);
     }
 
     private void insertDummy(String category, String note, double amount, String type, String date) {
@@ -96,7 +111,7 @@ public class MainActivity extends AppCompatActivity {
                 .setPositiveButton(R.string.delete, (dialog, which) ->
                         AppDatabase.databaseExecutor.execute(() -> {
                             db.transactionDao().delete(t);
-                            List<Transaction> list = db.transactionDao().getAll();
+                            List<Transaction> list = queryList();
                             runOnUiThread(() -> {
                                 adapter.setData(list);
                                 binding.tvEmpty.setVisibility(list.isEmpty() ? View.VISIBLE : View.GONE);

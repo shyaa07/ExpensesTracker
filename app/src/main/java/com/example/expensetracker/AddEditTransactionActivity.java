@@ -61,6 +61,7 @@ public class AddEditTransactionActivity extends AppCompatActivity {
 
         binding.btnSave.setOnClickListener(v -> saveTransaction());
         binding.btnCancel.setOnClickListener(v -> finish());
+        binding.btnBack.setOnClickListener(v -> finish());
 
         // Edit mode: an ID was passed in by MainActivity
         int id = getIntent().getIntExtra(Constants.TRANSACTION_ID, -1);

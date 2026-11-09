@@ -68,4 +68,19 @@
     <string name="top_category_value">%1$s · Rs. %2$.2f</string>
     <string name="label_by_category">Spending by category</string>
     <string name="cat_row_format">%1$s · Rs. %2$.2f</string>
+    <string name="view_transactions">View Transactions</string>
+    <plurals name="transactions_recorded">
+        <item quantity="one">%d transaction recorded</item>
+        <item quantity="other">%d transactions recorded</item>
+    </plurals>
+    <string name="slogan">Track every rupee</string>
+    <string name="slogan_sub">Every entry counts</string>
+    <string name="cd_illustration">Wallet with coins</string>
+    <string name="label_income_entries">Income entries</string>
+    <string name="label_expense_entries">Expense entries</string>
+    <string name="label_payment_split">By payment method</string>
+    <string name="label_transactions_small">transactions</string>
+    <string name="cd_back">Go back</string>
+    <string name="title_income_transactions">Income transactions</string>
+    <string name="title_expense_transactions">Expense transactions</string>
 </resources>

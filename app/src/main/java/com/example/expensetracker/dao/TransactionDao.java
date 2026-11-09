@@ -46,4 +46,15 @@ public interface TransactionDao {
     double getCategoryTotalSince(String category, String startDate);
     @Query("SELECT category, SUM(amount) AS total FROM transactions WHERE type = 'expense' AND date >= :startDate GROUP BY category ORDER BY total DESC LIMIT 3")
     List<CategoryTotal> getTopCategories(String startDate);
+
+    @Query("SELECT COUNT(*) FROM transactions")
+    int getCount();
+
+    @Query("SELECT COUNT(*) FROM transactions WHERE type = :type")
+    int getCountByType(String type);
+
+    // Old rows saved before the payment column existed have no method, so they count as Cash
+    @Query("SELECT COUNT(*) FROM transactions WHERE paymentMethod = :method OR (:method = 'Cash' AND paymentMethod IS NULL)")
+    int getCountByMethod(String method);
+
 }

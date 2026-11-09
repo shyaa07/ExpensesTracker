@@ -13,15 +13,31 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <TextView
-            android:id="@+id/tvFormTitle"
-            style="@style/TextAppearance.ExpenseTracker.Title"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingBottom="16dp"
-            android:text="@string/add_title"
-            android:textSize="24sp" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingBottom="16dp">
 
+            <ImageButton
+                android:id="@+id/btnBack"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_back"
+                android:src="@drawable/ic_back" />
+
+            <TextView
+                android:id="@+id/tvFormTitle"
+                style="@style/TextAppearance.ExpenseTracker.Title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:text="@string/add_title"
+                android:textSize="24sp" />
+        </LinearLayout>
         <!-- Expense / Income pill (text label plus colour) -->
         <LinearLayout
             android:id="@+id/rgType"
