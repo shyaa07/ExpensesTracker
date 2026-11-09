@@ -15,6 +15,8 @@ import java.util.Calendar;
 import java.util.Locale;
 
 // Pattern based on: HCI Worksheet 7 (explicit intents with extras)
+// Source: Claude (AI tool), new layout, category dropdown and payment method
+// Adapted by: <your name>. Changes: <what you changed>
 public class AddEditTransactionActivity extends AppCompatActivity {
 
     private ActivityAddEditTransactionBinding binding;
@@ -39,8 +41,19 @@ public class AddEditTransactionActivity extends AppCompatActivity {
 
         db = AppDatabase.getInstance(this);
 
-        binding.spCategory.setAdapter(new ArrayAdapter<>(this,
-                android.R.layout.simple_spinner_dropdown_item, categories));
+        // Category dropdown (default = first item)
+        binding.actCategory.setAdapter(new ArrayAdapter<>(this,
+                android.R.layout.simple_dropdown_item_1line, categories));
+        binding.actCategory.setText(categories[0], false);
+
+        // Expense / Income pill (default = Expense)
+        setType(false);
+        // Opened from a quick action on Home: preselect the type that was passed in
+        if ("income".equals(getIntent().getStringExtra(Constants.EXTRA_TYPE))) {
+            setType(true);
+        }
+        binding.rbExpense.setOnClickListener(v -> setType(false));
+        binding.rbIncome.setOnClickListener(v -> setType(true));
 
         // Default date = today
         binding.etDate.setText(dateFormat.format(calendar.getTime()));
@@ -65,20 +78,37 @@ public class AddEditTransactionActivity extends AppCompatActivity {
         }
     }
 
+    // Highlights the chosen type in the pill
+    private void setType(boolean income) {
+        binding.rbIncome.setSelected(income);
+        binding.rbExpense.setSelected(!income);
+        binding.tvPaymentLabel.setText(income ? R.string.label_received : R.string.label_payment);
+    }
+
+    private void selectPayment(String method) {
+        if (Constants.PAY_CARD.equals(method)) {
+            binding.chipGroupPayment.check(R.id.chipCard);
+        } else if (Constants.PAY_BANK.equals(method)) {
+            binding.chipGroupPayment.check(R.id.chipBank);
+        } else {
+            binding.chipGroupPayment.check(R.id.chipCash);   // also used for old rows with no method
+        }
+    }
+
+    private String selectedPayment() {
+        int id = binding.chipGroupPayment.getCheckedChipId();
+        if (id == R.id.chipCard) return Constants.PAY_CARD;
+        if (id == R.id.chipBank) return Constants.PAY_BANK;
+        return Constants.PAY_CASH;
+    }
+
     private void fillForm(Transaction t) {
         binding.etAmount.setText(String.valueOf(t.amount));
         binding.etDate.setText(t.date);
         binding.etNote.setText(t.note);
-        if ("income".equals(t.type)) {
-            binding.rbIncome.setChecked(true);
-        } else {
-            binding.rbExpense.setChecked(true);
-        }
-        for (int i = 0; i < categories.length; i++) {
-            if (categories[i].equals(t.category)) {
-                binding.spCategory.setSelection(i);
-            }
-        }
+        setType("income".equals(t.type));
+        binding.actCategory.setText(t.category, false);
+        selectPayment(t.paymentMethod);
     }
 
     private void showDatePicker() {
@@ -106,8 +136,9 @@ public class AddEditTransactionActivity extends AppCompatActivity {
         final boolean isEdit = editing != null;
         final Transaction t = isEdit ? editing : new Transaction();
         t.amount = amount;
-        t.type = binding.rbIncome.isChecked() ? "income" : "expense";
-        t.category = binding.spCategory.getSelectedItem().toString();
+        t.type = binding.rbIncome.isSelected() ? "income" : "expense";
+        t.category = binding.actCategory.getText().toString();
+        t.paymentMethod = selectedPayment();
         t.date = binding.etDate.getText().toString();
         t.note = binding.etNote.getText().toString().trim();
 

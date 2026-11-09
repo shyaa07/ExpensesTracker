@@ -49,5 +49,23 @@
     <string name="nav_converter">Currency Converter</string>
     <string name="amount_format">Rs. %1$.2f</string>
     <string name="title_transactions">Transactions</string>
-    <string name="hint_list_actions">Tap a card to edit, long press to delete</string>
+    <string name="cd_edit">Edit transaction</string>
+    <string name="cd_delete">Delete transaction</string>
+    <string name="hint_list_actions">Use the pencil to edit or the bin to delete</string>
+    <string name="hint_category">Category</string>
+    <string name="label_payment">Payment method</string>
+    <string name="pay_cash">Cash</string>
+    <string name="pay_card">Card</string>
+    <string name="pay_bank">Bank transfer</string>
+    <string name="type_with_method">%1$s · %2$s</string>
+    <string name="label_received">Received via</string>
+    <string name="label_spending">Spending overview</string>
+    <string name="spent_percent">Spent %1$d%% of income</string>
+    <string name="label_top_category">Top spending category</string>
+    <string name="no_spending">No spending in this period</string>
+    <string name="add_income">Add income</string>
+    <string name="add_expense">Add expense</string>
+    <string name="top_category_value">%1$s · Rs. %2$.2f</string>
+    <string name="label_by_category">Spending by category</string>
+    <string name="cat_row_format">%1$s · Rs. %2$.2f</string>
 </resources>

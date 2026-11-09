@@ -11,7 +11,7 @@ import java.util.concurrent.Executors;
 
 // Based on: https://developer.android.com/training/data-storage/room
 // Members 2 and 3: add your entity to the list below and your DAO method, then bump the version.
-@Database(entities = {Transaction.class}, version = 1)
+@Database(entities = {Transaction.class}, version = 2)
 public abstract class AppDatabase extends RoomDatabase {
 
     public abstract TransactionDao transactionDao();

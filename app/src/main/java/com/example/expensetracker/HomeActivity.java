@@ -1,6 +1,5 @@
 package com.example.expensetracker;
 
-
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -10,25 +9,21 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
-import androidx.recyclerview.widget.LinearLayoutManager;
 
-import com.example.expensetracker.adapter.TransactionAdapter;
 import com.example.expensetracker.databinding.ActivityHomeBinding;
-import com.example.expensetracker.model.Transaction;
 
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
 import java.util.Calendar;
-import java.util.List;
 import java.util.Locale;
-import androidx.appcompat.app.AlertDialog;
-import com.google.android.material.snackbar.Snackbar;
+import android.widget.TextView;
+import com.example.expensetracker.model.CategoryTotal;
+import com.google.android.material.progressindicator.LinearProgressIndicator;
+import java.util.List;
 
 public class HomeActivity extends AppCompatActivity {
 
     private ActivityHomeBinding binding;
     private AppDatabase db;
-    private TransactionAdapter adapter;
     private String startDate;   // totals count from this date (yyyy-MM-dd)
 
     @Override
@@ -46,34 +41,19 @@ public class HomeActivity extends AppCompatActivity {
         db = AppDatabase.getInstance(this);
         startDate = dateDaysAgo(0);
 
-        // Recent transactions list
-        adapter = new TransactionAdapter(new TransactionAdapter.OnItemActionListener() {
-            @Override
-            public void onEdit(Transaction t) {
-                Intent intent = new Intent(HomeActivity.this, AddEditTransactionActivity.class);
-                intent.putExtra(Constants.TRANSACTION_ID, t.id);
-                startActivity(intent);
-            }
-
-            @Override
-            public void onDelete(Transaction t) {
-                confirmDelete(t);
-            }
-        });
-        binding.rvRecent.setLayoutManager(new LinearLayoutManager(this));
-        binding.rvRecent.setAdapter(adapter);
-
         // Today / This Week / This Month tabs
-        binding.togglePeriod.addOnButtonCheckedListener((group, checkedId, isChecked) -> {
-            if (!isChecked) return;
-            if (checkedId == R.id.btnToday)      startDate = dateDaysAgo(0);
-            else if (checkedId == R.id.btnWeek)  startDate = dateDaysAgo(6);
-            else                                 startDate = dateDaysAgo(29);
-            loadData();
-        });
+        binding.btnToday.setSelected(true);
+        binding.btnToday.setOnClickListener(v -> selectPeriod(binding.btnToday, 0));
+        binding.btnWeek.setOnClickListener(v -> selectPeriod(binding.btnWeek, 6));
+        binding.btnMonth.setOnClickListener(v -> selectPeriod(binding.btnMonth, 29));
 
-        binding.btnSeeAll.setOnClickListener(v ->
+        // Opens the full transactions list (add, edit, delete)
+        binding.btnTransactions.setOnClickListener(v ->
                 startActivity(new Intent(this, MainActivity.class)));
+
+        // Quick actions open the Add screen with the type preselected (explicit intent + extra)
+        binding.btnQuickIncome.setOnClickListener(v -> openAdd("income"));
+        binding.btnQuickExpense.setOnClickListener(v -> openAdd("expense"));
 
         binding.fabAdd.setOnClickListener(v ->
                 startActivity(new Intent(this, AddEditTransactionActivity.class)));
@@ -98,37 +78,67 @@ public class HomeActivity extends AppCompatActivity {
             double income = db.transactionDao().getTotalByTypeSince("income", startDate);
             double expense = db.transactionDao().getTotalByTypeSince("expense", startDate);
             double balance = income - expense;
-            List<Transaction> recent = db.transactionDao().getRecent();
+
+            // Share of income spent (100 if there is spending but no income)
+            int percent = income > 0
+                    ? (int) Math.min(100, Math.round(expense / income * 100))
+                    : (expense > 0 ? 100 : 0);
+
+            String top = db.transactionDao().getTopExpenseCategory(startDate);
+            double topAmount = top == null ? 0 : db.transactionDao().getCategoryTotalSince(top, startDate);
+            List<CategoryTotal> cats = db.transactionDao().getTopCategories(startDate);
 
             runOnUiThread(() -> {
+                showCategory(binding.tvCat1, binding.barCat1, cats, 0);
+                showCategory(binding.tvCat2, binding.barCat2, cats, 1);
+                showCategory(binding.tvCat3, binding.barCat3, cats, 2);
                 binding.tvIncome.setText(getString(R.string.amount_format, income));
                 binding.tvExpense.setText(getString(R.string.amount_format, expense));
                 binding.tvBalance.setText(getString(R.string.amount_format, balance));
 
-                adapter.setData(recent == null ? new ArrayList<>() : recent);
-                boolean empty = recent == null || recent.isEmpty();
-                binding.tvEmpty.setVisibility(empty ? View.VISIBLE : View.GONE);
-                binding.rvRecent.setVisibility(empty ? View.GONE : View.VISIBLE);
+                binding.progressSpent.setProgressCompat(percent, true);
+                binding.tvSpentPercent.setText(getString(R.string.spent_percent, percent));
+                binding.tvTopCategory.setText(top == null
+                        ? getString(R.string.no_spending)
+                        : getString(R.string.top_category_value, top, topAmount));
             });
         });
     }
 
-    private void confirmDelete(Transaction t) {
-        new AlertDialog.Builder(this)
-                .setTitle(R.string.delete_title)
-                .setMessage(R.string.delete_message)
-                .setPositiveButton(R.string.delete, (dialog, which) ->
-                        AppDatabase.databaseExecutor.execute(() -> {
-                            db.transactionDao().delete(t);
-                            runOnUiThread(() -> {
-                                loadData();
-                                Snackbar.make(binding.getRoot(), R.string.deleted,
-                                        Snackbar.LENGTH_SHORT).show();
-                            });
-                        }))
-                .setNegativeButton(android.R.string.cancel, null)
-                .show();
+    // Highlights the tapped tab and reloads the totals for that period
+    private void selectPeriod(View selected, int daysBack) {
+        binding.btnToday.setSelected(false);
+        binding.btnWeek.setSelected(false);
+        binding.btnMonth.setSelected(false);
+        selected.setSelected(true);
+        startDate = dateDaysAgo(daysBack);
+        loadData();
     }
+
+    private void openAdd(String type) {
+        Intent intent = new Intent(this, AddEditTransactionActivity.class);
+        intent.putExtra(Constants.EXTRA_TYPE, type);
+        startActivity(intent);
+    }
+
+// Fills one category row; hides it when there is no data for that position.
+// The bar shows this category's share of the biggest category (so the top one is full).
+    private void showCategory(TextView label, LinearProgressIndicator bar,
+                              List<CategoryTotal> cats, int index) {
+        if (cats == null || index >= cats.size()) {
+            label.setVisibility(View.GONE);
+            bar.setVisibility(View.GONE);
+            return;
+        }
+        CategoryTotal c = cats.get(index);
+        double max = cats.get(0).total;
+        int percent = max > 0 ? (int) Math.round(c.total / max * 100) : 0;
+        label.setVisibility(View.VISIBLE);
+        bar.setVisibility(View.VISIBLE);
+        label.setText(getString(R.string.cat_row_format, c.category, c.total));
+        bar.setProgressCompat(percent, true);
+    }
+
     // Returns yyyy-MM-dd for "daysAgo" days before today
     private String dateDaysAgo(int daysAgo) {
         Calendar c = Calendar.getInstance();

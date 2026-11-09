@@ -10,4 +10,5 @@
     <color name="card_surface">#FFFFFF</color>
     <color name="chip_background">#E4EBE8</color>
     <color name="text_secondary">#6B7A74</color>
+    <color name="card_stroke">#DCE5E1</color>
 </resources>

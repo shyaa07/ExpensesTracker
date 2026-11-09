@@ -58,14 +58,18 @@ public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.
         h.b.tvAmount.setTextColor(ContextCompat.getColor(h.itemView.getContext(), colorRes));
         h.b.tvAmount.setText(h.itemView.getContext()
                 .getString(R.string.amount_format, t.amount));
-        h.b.tvType.setText(isIncome ? R.string.income : R.string.expense);
+        String typeLabel = h.itemView.getContext()
+                .getString(isIncome ? R.string.income : R.string.expense);
+        if (t.paymentMethod == null || t.paymentMethod.isEmpty()) {
+            h.b.tvType.setText(typeLabel);
+        } else {
+            h.b.tvType.setText(h.itemView.getContext()
+                    .getString(R.string.type_with_method, typeLabel, t.paymentMethod));
+        }
 
-        // Tap = edit, long press = delete (ask for confirmation in the Activity)
-        h.itemView.setOnClickListener(v -> listener.onEdit(t));
-        h.itemView.setOnLongClickListener(v -> {
-            listener.onDelete(t);
-            return true;
-        });
+        // Pencil = edit, bin = delete (the Activity shows the confirmation dialog)
+        h.b.btnEdit.setOnClickListener(v -> listener.onEdit(t));
+        h.b.btnDelete.setOnClickListener(v -> listener.onDelete(t));
     }
 
     @Override

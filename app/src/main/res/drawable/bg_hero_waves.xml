@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="340dp"
+    android:height="180dp"
+    android:viewportWidth="340"
+    android:viewportHeight="180">
+
+    <!-- Faint wave lines, white at low opacity so they only add texture -->
+    <path
+        android:pathData="M0,60 C60,20 110,100 170,60 S280,20 340,60"
+        android:strokeWidth="1.2"
+        android:strokeColor="#22FFFFFF" />
+    <path
+        android:pathData="M0,85 C60,45 110,125 170,85 S280,45 340,85"
+        android:strokeWidth="1.2"
+        android:strokeColor="#1CFFFFFF" />
+    <path
+        android:pathData="M0,110 C60,70 110,150 170,110 S280,70 340,110"
+        android:strokeWidth="1.2"
+        android:strokeColor="#16FFFFFF" />
+    <path
+        android:pathData="M0,135 C60,95 110,175 170,135 S280,95 340,135"
+        android:strokeWidth="1.2"
+        android:strokeColor="#10FFFFFF" />
+
+    <!-- Soft glow circle in the top right corner -->
+    <path
+        android:pathData="M300,30 m-60,0 a60,60 0 1,0 120,0 a60,60 0 1,0 -120,0"
+        android:fillColor="#0DFFFFFF" />
+</vector>

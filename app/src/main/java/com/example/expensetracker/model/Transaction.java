@@ -13,4 +13,5 @@ public class Transaction {
     public String category;  // stored as the category name
     public String date;      // yyyy-MM-dd
     public String note;
+    public String paymentMethod;   // "Cash", "Card" or "Bank transfer"
 }

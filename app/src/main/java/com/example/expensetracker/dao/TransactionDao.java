@@ -5,6 +5,8 @@ import androidx.room.Delete;
 import androidx.room.Insert;
 import androidx.room.Query;
 import androidx.room.Update;
+
+import com.example.expensetracker.model.CategoryTotal;
 import com.example.expensetracker.model.Transaction;
 import java.util.List;
 
@@ -36,4 +38,12 @@ public interface TransactionDao {
 
     @Query("SELECT * FROM transactions ORDER BY date DESC, id DESC LIMIT 5")
     List<Transaction> getRecent();
+
+    @Query("SELECT category FROM transactions WHERE type = 'expense' AND date >= :startDate GROUP BY category ORDER BY SUM(amount) DESC LIMIT 1")
+    String getTopExpenseCategory(String startDate);
+
+    @Query("SELECT COALESCE(SUM(amount), 0) FROM transactions WHERE type = 'expense' AND category = :category AND date >= :startDate")
+    double getCategoryTotalSince(String category, String startDate);
+    @Query("SELECT category, SUM(amount) AS total FROM transactions WHERE type = 'expense' AND date >= :startDate GROUP BY category ORDER BY total DESC LIMIT 3")
+    List<CategoryTotal> getTopCategories(String startDate);
 }
