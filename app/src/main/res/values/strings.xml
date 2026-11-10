@@ -83,4 +83,19 @@
     <string name="cd_back">Go back</string>
     <string name="title_income_transactions">Income transactions</string>
     <string name="title_expense_transactions">Expense transactions</string>
+    <string name="title_converter">Currency Converter</string>
+    <string name="hint_conv_amount">Amount</string>
+    <string name="hint_from">From</string>
+    <string name="hint_to">To</string>
+    <string name="convert">Convert</string>
+    <string name="swap">Swap</string>
+    <string name="conv_result_label">Result</string>
+    <string name="conv_result_format">%1$.2f %2$s = %3$.2f %4$s</string>
+    <string name="conv_rate_format">1 %1$s = %2$.4f %3$s</string>
+    <string name="conv_loading">Loading exchange rates…</string>
+    <string name="conv_error_network">Could not load exchange rates. Check your internet connection.</string>
+    <string name="conv_error_currency">That currency is not available.</string>
+    <string name="conv_rates_ready">Rates ready</string>
+    <string name="conv_subtitle">Live exchange rates</string>
+    <string name="cd_swap">Swap currencies</string>
 </resources>
