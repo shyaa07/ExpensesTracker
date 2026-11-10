@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">ExpenseTracker</string>
+    <string name="app_name">PennyWise</string>
     <string name="transactions_title">Transactions</string>
     <string name="no_transactions">No transactions yet. Tap + to add one.</string>
     <string name="add_transaction">Add transaction</string>

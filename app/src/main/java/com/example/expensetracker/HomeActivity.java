@@ -97,9 +97,7 @@ public class HomeActivity extends AppCompatActivity {
                 binding.tvIncomeCount.setText(String.valueOf(incomeCount));
                 binding.tvExpenseCount.setText(String.valueOf(expenseCount));
 
-                binding.tvCashCount.setText(String.valueOf(cash));
-                binding.tvCardCount.setText(String.valueOf(card));
-                binding.tvBankCount.setText(String.valueOf(bank));
+
             });
         });
     }
