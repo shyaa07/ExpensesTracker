@@ -11,4 +11,22 @@
     <color name="chip_background">#E4EBE8</color>
     <color name="text_secondary">#6B7A74</color>
     <color name="card_stroke">#DCE5E1</color>
+    <color name="budget_page_bg">#FAFAF8</color>
+    <color name="budget_card_bg">#FFFFFF</color>
+    <color name="budget_ink">#20211E</color>
+    <color name="budget_muted">#74766F</color>
+    <color name="budget_spent_bg">#FFE0BF</color>
+    <color name="budget_spent_accent">#B85400</color>
+    <color name="budget_remaining_bg">#FFF4B0</color>
+    <color name="budget_remaining_accent">#756000</color>
+    <color name="budget_track">#D3E8FC</color>
+    <color name="budget_progress_start">#69D62D</color>
+    <color name="budget_progress_end">#F5A623</color>
+    <color name="budget_border">#E3E5DF</color>
+    <color name="budget_spent_gradient_end">#FFD0A0</color>
+    <color name="category_page">#F7F9F8</color>
+    <color name="category_card">#FFFFFF</color>
+    <color name="category_icon_grey">#777E79</color>
+    <color name="summary_income_background">#E8F4EB</color>
+    <color name="summary_expense_background">#FFF0E0</color>
 </resources>

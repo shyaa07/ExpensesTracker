@@ -57,4 +57,15 @@ public interface TransactionDao {
     @Query("SELECT COUNT(*) FROM transactions WHERE paymentMethod = :method OR (:method = 'Cash' AND paymentMethod IS NULL)")
     int getCountByMethod(String method);
 
+
+    // Counts transactions using this category.
+    @Query("SELECT COUNT(*) FROM transactions " +
+            "WHERE category COLLATE NOCASE = :categoryName")
+    int countTransactionsForCategory(String categoryName);
+
+    // Updates existing transactions when a category is renamed.
+    @Query("UPDATE transactions SET category = :newName " +
+            "WHERE category COLLATE NOCASE = :oldName")
+    int renameCategoryInTransactions(String oldName, String newName);
+
 }

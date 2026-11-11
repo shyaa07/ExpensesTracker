@@ -1,5 +1,6 @@
 package com.example.expensetracker;
 
+import com.example.expensetracker.ui.CategoryActivity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Toast;
@@ -14,6 +15,7 @@ import com.example.expensetracker.databinding.ActivityHomeBinding;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
+
 
 // Source: Claude (AI tool), Home screen layout and summary logic
 // Adapted by: <your name>. Changes: <what you changed>
@@ -52,9 +54,9 @@ public class HomeActivity extends AppCompatActivity {
         binding.btnQuickIncome.setOnClickListener(v -> openAdd("income"));
         binding.btnQuickExpense.setOnClickListener(v -> openAdd("expense"));
 
-        // TODO Member 2: replace the Toast with an Intent to your Categories/Budget activity
+        // TODO Member 2: replace the Toast with an Intent to your Categories/Budget activity // Member 2: opens the category screen.
         binding.btnCategories.setOnClickListener(v ->
-                Toast.makeText(this, R.string.coming_soon, Toast.LENGTH_SHORT).show());
+                startActivity(new Intent(this, CategoryActivity.class)));
 
         // TODO Member 3: replace the Toast with an Intent to your Currency Converter activity
         binding.btnConverter.setOnClickListener(v ->

@@ -83,4 +83,81 @@
     <string name="cd_back">Go back</string>
     <string name="title_income_transactions">Income transactions</string>
     <string name="title_expense_transactions">Expense transactions</string>
+    <string name="category_edit">Edit</string>
+    <string name="category_delete">Delete</string>
+    <string name="category_title">Categories</string>
+    <string name="category_subtitle">Organise your income and expenses.</string>
+    <string name="category_add">Add category</string>
+    <string name="category_empty">No categories yet. Tap Add category to create one.</string>
+    <string name="category_name_label">Category name</string>
+    <string name="category_name_hint">Example: Food</string>
+    <string name="category_colour_label">Choose a colour</string>
+
+    <string-array name="category_colour_names">
+        <item>Green</item>
+        <item>Orange</item>
+        <item>Blue</item>
+        <item>Purple</item>
+        <item>Red</item>
+    </string-array>
+    <string name="category_edit_title">Edit category</string>
+    <string name="category_save">Save</string>
+    <string name="category_cancel">Cancel</string>
+    <string name="category_name_required">Enter a category name.</string>
+    <string name="category_duplicate">A category with this name already exists.</string>
+    <string name="category_saved">Category saved.</string>
+    <string name="category_save_failed">Could not save the category. Please try again.</string>
+    <string name="category_missing">This category no longer exists.</string>
+    <string name="category_delete_title">Delete category?</string>
+    <string name="category_delete_message">Delete “%1$s”? This cannot be undone.</string>
+    <string name="category_deleted">Category deleted.</string>
+    <string name="category_delete_blocked">Category could not be deleted. It may be used by transactions or already removed.</string>
+    <string name="category_delete_failed">Could not delete the category. Please try again.</string>
+
+    <string-array name="category_colour_values">
+        <item>#1E6F5C</item>
+        <item>#F2A541</item>
+        <item>#1976D2</item>
+        <item>#7B1FA2</item>
+        <item>#C62828</item>
+    </string-array>
+    <string name="budget_title">Monthly Budget</string>
+    <string name="budget_previous">Previous month</string>
+    <string name="budget_next">Next month</string>
+    <string name="budget_limit_label">Monthly spending limit (Rs.)</string>
+    <string name="budget_limit_hint">Example: 25000.00</string>
+    <string name="budget_save">Save budget</string>
+    <string name="budget_total_label">Total budget</string>
+    <string name="budget_spent_label">Spent this month</string>
+    <string name="budget_remaining_label">Remaining</string>
+    <string name="budget_not_set">No budget set for this month.</string>
+    <string name="budget_saved">Monthly budget saved.</string>
+    <string name="budget_invalid">Enter an amount greater than zero with up to 2 decimal places.</string>
+    <string name="budget_over_label">Over budget by</string>
+    <string name="budget_percentage">%1$d%% of budget spent</string>
+    <string name="budget_loading">Loading expenses…</string>
+    <string name="budget_unavailable">—</string>
+    <string name="member2_categories_tab">Categories</string>
+    <string name="member2_budget_tab">Budget</string>
+    <string name="summary_title">Monthly Summary</string>
+    <string name="summary_income_label">Total income</string>
+    <string name="summary_expense_label">Total expenses</string>
+    <string name="summary_balance_label">Monthly balance</string>
+    <string name="summary_breakdown_title">Expenses by category</string>
+    <string name="summary_empty">No expenses recorded for this month.</string>
+    <string name="summary_share">Share monthly summary</string>
+    <string name="member2_summary_tab">Summary</string>
+    <string name="summary_loading">Loading…</string>
+    <string name="summary_uncategorised">Uncategorised</string>
+    <string name="summary_share_subject">PennyWise monthly summary</string>
+    <string name="summary_share_heading">PennyWise — %1$s</string>
+    <string name="summary_share_line">%1$s: %2$s</string>
+    <string name="summary_no_share_app">No app is available to share this summary.</string>
+    <string name="budget_design_title">Your Monthly Budget</string>
+    <string name="budget_design_subtitle">Track your spending this month.</string>
+    <string name="budget_design_spent">Spent</string>
+    <string name="budget_design_edit">Set your monthly budget</string>
+    <string name="category_row_description">Transaction category</string>
+    <string name="category_edit_named">Edit %1$s</string>
+    <string name="category_delete_named">Delete %1$s</string>
 </resources>

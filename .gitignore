@@ -11,4 +11,6 @@
 /captures
 .externalNativeBuild
 .cxx
+.gradle/
+**/build/
 local.properties
