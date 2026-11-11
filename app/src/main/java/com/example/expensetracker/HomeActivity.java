@@ -56,9 +56,8 @@ public class HomeActivity extends AppCompatActivity {
         binding.btnCategories.setOnClickListener(v ->
                 Toast.makeText(this, R.string.coming_soon, Toast.LENGTH_SHORT).show());
 
-        // TODO Member 3: replace the Toast with an Intent to your Currency Converter activity
         binding.btnConverter.setOnClickListener(v ->
-                Toast.makeText(this, R.string.coming_soon, Toast.LENGTH_SHORT).show());
+                startActivity(new Intent(this, ConverterActivity.class)));
 
 
     }
