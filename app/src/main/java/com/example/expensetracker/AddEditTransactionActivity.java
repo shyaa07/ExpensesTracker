@@ -9,9 +9,11 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import com.example.expensetracker.databinding.ActivityAddEditTransactionBinding;
+import com.example.expensetracker.model.Category;
 import com.example.expensetracker.model.Transaction;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import java.util.List;
 import java.util.Locale;
 
 // Pattern based on: HCI Worksheet 7 (explicit intents with extras)
@@ -37,6 +39,14 @@ public class AddEditTransactionActivity extends AppCompatActivity {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
             return insets;
+        });
+        AppDatabase.databaseExecutor.execute(() -> {
+            List<Category> list = db.categoryDao().getAll();
+            if (list.isEmpty()) return;   // keep the fixed list if the categories were never opened
+            String[] names = new String[list.size()];
+            for (int i = 0; i < names.length; i++) names[i] = list.get(i).name;
+            runOnUiThread(() -> binding.actCategory.setAdapter(new ArrayAdapter<>(this,
+                    android.R.layout.simple_dropdown_item_1line, names)));
         });
 
         db = AppDatabase.getInstance(this);

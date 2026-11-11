@@ -30,6 +30,9 @@
         <activity
             android:name=".ConverterActivity"
             android:exported="false" />
+        <activity
+            android:name=".CategoriesActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

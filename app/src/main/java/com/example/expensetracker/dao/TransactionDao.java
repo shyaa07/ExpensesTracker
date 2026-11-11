@@ -57,4 +57,11 @@ public interface TransactionDao {
     @Query("SELECT COUNT(*) FROM transactions WHERE paymentMethod = :method OR (:method = 'Cash' AND paymentMethod IS NULL)")
     int getCountByMethod(String method);
 
+    // Month is "yyyy-MM". Dates are stored as yyyy-MM-dd text, so LIKE matches the whole month
+    @Query("SELECT COALESCE(SUM(amount), 0) FROM transactions WHERE type = 'expense' AND date LIKE :month || '%'")
+    double getExpenseTotalForMonth(String month);
+
+    @Query("SELECT category, SUM(amount) AS total FROM transactions WHERE type = 'expense' AND date LIKE :month || '%' GROUP BY category ORDER BY total DESC")
+    List<CategoryTotal> getCategoryTotalsForMonth(String month);
+
 }

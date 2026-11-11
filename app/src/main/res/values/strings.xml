@@ -98,4 +98,54 @@
     <string name="conv_rates_ready">Rates ready</string>
     <string name="conv_subtitle">Live exchange rates</string>
     <string name="cd_swap">Swap currencies</string>
+    <string name="title_categories">Categories</string>
+    <string name="cat_subtitle">Organise your spending</string>
+    <string name="add_category">Add category</string>
+    <string name="edit_category">Edit category</string>
+    <string name="hint_category_name">Category name</string>
+    <string name="hint_category_colour">Colour</string>
+    <string name="error_category_name">Enter a name</string>
+    <string name="empty_categories">No categories yet. Tap Add category.</string>
+    <string name="category_delete_message">Delete this category? Existing transactions keep their category name.</string>
+    <string name="cd_edit_category">Edit category</string>
+    <string name="cd_delete_category">Delete category</string>
+    <string-array name="category_colour_names">
+        <item>Green</item>
+        <item>Orange</item>
+        <item>Dark green</item>
+        <item>Grey</item>
+        <item>Red</item>
+        <item>Leaf</item>
+    </string-array>
+    <string name="title_cat_budget">Categories and Budget</string>
+    <string name="tab_categories">Categories</string>
+    <string name="tab_budget">Budget</string>
+    <string name="tab_summary">Summary</string>
+
+    <string name="label_monthly_budget">Monthly budget</string>
+    <string name="hint_budget_amount">Budget amount (Rs.)</string>
+    <string name="save_budget">Save budget</string>
+    <string name="budget_saved">Budget saved</string>
+    <string name="error_budget">Enter an amount greater than 0</string>
+    <string name="budget_not_set">No budget set</string>
+    <string name="budget_status_none">Set a budget to start</string>
+    <string name="budget_status_ok">On track</string>
+    <string name="budget_status_near">Near limit</string>
+    <string name="budget_status_over">Over budget</string>
+    <string name="budget_spent_of">Spent Rs. %1$.2f of Rs. %2$.2f</string>
+    <string name="budget_spent_only">Spent this month: Rs. %1$.2f</string>
+    <string name="budget_remaining">Rs. %1$.2f left</string>
+    <string name="budget_over">Rs. %1$.2f over budget</string>
+    <string name="budget_percent_used">%1$d%% used</string>
+
+    <string name="summary_total_label">Total spent</string>
+    <string name="summary_total">Total spent: Rs. %1$.2f</string>
+    <string name="summary_empty">No spending recorded for this month.</string>
+    <string name="summary_percent">%1$d%%</string>
+    <string name="share_summary">Share summary</string>
+    <string name="share_chooser">Share via</string>
+    <string name="share_header">Monthly summary for %1$s</string>
+    <string name="share_line">%1$s: Rs. %2$.2f</string>
+    <string name="cd_prev_month">Previous month</string>
+    <string name="cd_next_month">Next month</string>
 </resources>

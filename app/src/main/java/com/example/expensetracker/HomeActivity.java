@@ -52,9 +52,8 @@ public class HomeActivity extends AppCompatActivity {
         binding.btnQuickIncome.setOnClickListener(v -> openAdd("income"));
         binding.btnQuickExpense.setOnClickListener(v -> openAdd("expense"));
 
-        // TODO Member 2: replace the Toast with an Intent to your Categories/Budget activity
         binding.btnCategories.setOnClickListener(v ->
-                Toast.makeText(this, R.string.coming_soon, Toast.LENGTH_SHORT).show());
+                startActivity(new Intent(this, CategoriesActivity.class)));
 
         binding.btnConverter.setOnClickListener(v ->
                 startActivity(new Intent(this, ConverterActivity.class)));

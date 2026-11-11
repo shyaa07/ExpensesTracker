@@ -4,17 +4,21 @@ import android.content.Context;
 import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
+import com.example.expensetracker.dao.CategoryDao;
 import com.example.expensetracker.dao.TransactionDao;
+import com.example.expensetracker.model.Category;
 import com.example.expensetracker.model.Transaction;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 // Based on: https://developer.android.com/training/data-storage/room
-// Members 2 and 3: add your entity to the list below and your DAO method, then bump the version.
-@Database(entities = {Transaction.class}, version = 2)
+// Version 3: added the categories table (Member 2's part)
+@Database(entities = {Transaction.class, Category.class}, version = 3)
 public abstract class AppDatabase extends RoomDatabase {
 
     public abstract TransactionDao transactionDao();
+
+    public abstract CategoryDao categoryDao();
 
     // Runs database work off the main thread
     public static final ExecutorService databaseExecutor = Executors.newFixedThreadPool(2);
