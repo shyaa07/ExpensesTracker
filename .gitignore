@@ -1,6 +1,8 @@
 *.iml
-/local.properties
-/.idea/caches
+.gradle/
+**/build/
+local.properties
+.idea/
 /.idea/libraries
 /.idea/modules.xml
 /.idea/workspace.xml
