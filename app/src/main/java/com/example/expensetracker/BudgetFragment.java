@@ -17,7 +17,7 @@ import java.util.Date;
 import java.util.Locale;
 
 // Pattern based on: HCI Worksheet (SharedPreferences, Fragments)
-// Source: Claude (AI tool). Adapted by: <your name>. Changes: <what you changed>
+// Source: Claude (AI tool).
 public class BudgetFragment extends Fragment {
 
     private FragmentBudgetBinding binding;

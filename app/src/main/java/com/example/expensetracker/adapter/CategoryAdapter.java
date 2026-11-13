@@ -16,7 +16,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 // Pattern based on: HCI Worksheet 8 (RecyclerView, Adapter, ViewHolder)
-// Source: Claude (AI tool). Adapted by: <your name>. Changes: <what you changed>
 public class CategoryAdapter extends RecyclerView.Adapter<CategoryAdapter.VH> {
 
     public interface Listener {

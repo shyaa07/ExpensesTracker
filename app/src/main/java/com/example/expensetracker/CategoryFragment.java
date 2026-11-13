@@ -20,7 +20,7 @@ import com.google.android.material.snackbar.Snackbar;
 import java.util.List;
 
 // Pattern based on: HCI Worksheet (Fragments, RecyclerView, AlertDialog)
-// Source: Claude (AI tool). Adapted by: <your name>. Changes: <what you changed>
+// Source: Claude (AI tool).
 public class CategoryFragment extends Fragment {
 
     // Colour names (strings.xml) and the matching colours from colors.xml, same order

@@ -1,6 +1,6 @@
 package com.example.expensetracker.adapter;
 
-// Source: Claude (AI tool). Adapted by: <your name>. Changes: <what you changed>
+// Source: Claude (AI tool).
 // Picks an emoji icon from the category name. New names fall back to a tag icon.
 public final class CategoryIcons {
 

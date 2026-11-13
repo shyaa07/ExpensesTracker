@@ -8,7 +8,7 @@ import androidx.room.Update;
 import com.example.expensetracker.model.Category;
 import java.util.List;
 
-// Source: Claude (AI tool). Adapted by: <your name>. Changes: <what you changed>
+// Source: Claude (AI tool).
 @Dao
 public interface CategoryDao {
     @Insert
